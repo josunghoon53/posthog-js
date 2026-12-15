@@ -83,6 +83,7 @@ export class RetryQueue {
         requestOptions: RetriableRequestWithOptions,
         transportOverride?: RetriableRequestWithOptions['transport']
     ): void {
+        // Shallow copy + delete instead of object rest to avoid emitting ES2015 object-rest helpers into array.js
         const retriesPerformedSoFar = requestOptions.retriesPerformedSoFar
         const options: RetriableRequestWithOptions = { ...requestOptions }
         delete options.retriesPerformedSoFar
